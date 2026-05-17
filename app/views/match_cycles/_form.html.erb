@@ -1,0 +1,27 @@
+<%= form_with(model: match_cycle) do |form| %>
+  <% if match_cycle.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(match_cycle.errors.count, "error") %> prohibited this match_cycle from being saved:</h2>
+
+      <ul>
+        <% match_cycle.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :starts_at %><br>
+    <%= form.datetime_select :starts_at %>
+  </div>
+
+  <div>
+    <%= form.label :ends_at %><br>
+    <%= form.datetime_select :ends_at %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

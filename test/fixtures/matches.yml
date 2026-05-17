@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  match_cycle: one
+  group: one
+  member_one_id: 1
+  member_two_id: 1
+  matched_topic_id: 1
+  matched_time_window: MyString
+
+two:
+  match_cycle: two
+  group: two
+  member_one_id: 1
+  member_two_id: 1
+  matched_topic_id: 1
+  matched_time_window: MyString

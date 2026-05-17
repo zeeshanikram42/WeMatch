@@ -1,0 +1,25 @@
+<h1>WE Match Introduction</h1>
+
+<p>
+  Hi <%= @member_one.name %> and <%= @member_two.name %>,
+</p>
+
+<p>
+  You were matched based on your shared interest in:
+  <strong><%= @topic.name %></strong>
+</p>
+
+<p>
+  <strong>Suggested meeting window:</strong><br>
+  <%= @overlap_window %>
+</p>
+
+<p>
+  This time falls within both of your indicated availabilities.
+  Feel free to coordinate a conversation directly using this window, or suggest another time.
+</p>
+
+<p>
+  Happy connecting!<br>
+  The WE Match Team
+</p>

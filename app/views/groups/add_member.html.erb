@@ -1,0 +1,14 @@
+<h1>Add Member to <%= @group.name %></h1>
+
+<%= form_with model: @group_membership, url: add_member_to_group_group_path(@group), method: :post do |form| %>
+  <div>
+    <%= form.label :member_id %>
+    <%= form.collection_select :member_id, @members, :id, :name, prompt: 'Select a member' %>
+  </div>
+
+  <div>
+    <%= form.submit 'Add to Group' %>
+  </div>
+<% end %>
+
+<%= link_to 'Back to Group', @group %>

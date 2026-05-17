@@ -1,0 +1,26 @@
+<h1>All Submissions</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Member</th>
+      <th>Group</th>
+      <th>Match Cycle</th>
+      <th>Availability</th>
+      <th>Topics</th>
+      <th>Submitted At</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @submissions.each do |submission| %>
+      <tr>
+        <td><%= submission.member.name %></td>
+        <td><%= submission.group.name %></td>
+        <td>Cycle #<%= submission.match_cycle.id %></td>
+        <td><%= "#{submission.available_from.strftime('%b %d, %I:%M %p')} – #{submission.available_until.strftime('%b %d, %I:%M %p')}" %></td>
+        <td><%= submission.topics.pluck(:name).join(', ') %></td>
+        <td><%= submission.submitted_at || submission.created_at %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

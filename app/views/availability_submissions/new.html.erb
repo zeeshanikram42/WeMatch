@@ -1,0 +1,47 @@
+<h1>WE Match Submission</h1>
+
+<%= form_with model: @submission do |f| %>
+  <div data-controller="dependent-select">
+    <div>
+      <%= f.label :group_id, "Group" %>
+      <%= f.collection_select :group_id, Group.all, :id, :name,
+          { prompt: 'Select your group' },
+          { data: { action: 'change->dependent-select#loadMembers', target: 'dependent-select.group' } } %>
+    </div>
+
+    <div>
+      <%= f.label :member_id, "Member" %>
+      <select name="availability_submission[member_id]"
+              data-dependent-select-target="member"
+              disabled>
+        <option value="">First select a group</option>
+      </select>
+    </div>
+
+    <div>
+      <%= f.label :match_cycle_id %>
+      <%= f.collection_select :match_cycle_id, MatchCycle.all, :id, :id, prompt: 'Select cycle' %>
+    </div>
+
+    <div>
+      <%= f.label :available_from, "Available from (start time)" %><br>
+      <%= f.datetime_local_field :available_from %>
+    </div>
+
+    <div>
+      <%= f.label :available_until, "Available until (end time)" %><br>
+      <%= f.datetime_local_field :available_until %>
+    </div>
+
+    <h3>Select Topics</h3>
+
+    <% @topics.each do |topic| %>
+      <div>
+        <%= check_box_tag 'availability_submission[topic_ids][]', topic.id %>
+        <%= topic.name %>
+      </div>
+    <% end %>
+
+    <%= f.submit 'Submit' %>
+  </div>
+<% end %>

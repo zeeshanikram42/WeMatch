@@ -1,0 +1,12 @@
+<% content_for :title, "Editing match cycle" %>
+
+<h1>Editing match cycle</h1>
+
+<%= render "form", match_cycle: @match_cycle %>
+
+<br>
+
+<div>
+  <%= link_to "Show this match cycle", @match_cycle %> |
+  <%= link_to "Back to match cycles", match_cycles_path %>
+</div>

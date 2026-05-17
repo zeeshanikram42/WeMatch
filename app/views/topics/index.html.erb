@@ -1,0 +1,26 @@
+<h1>Topics</h1>
+
+<%= link_to 'New Topic', new_topic_path, class: 'btn btn-primary' %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Active</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @topics.each do |topic| %>
+      <tr>
+        <td><%= topic.name %></td>
+        <td><%= topic.active ? 'Yes' : 'No' %></td>
+        <td>
+          <%= link_to 'Show', topic %> |
+          <%= link_to 'Edit', edit_topic_path(topic) %> |
+          <%= link_to 'Destroy', topic, method: :delete, data: { confirm: 'Are you sure?' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

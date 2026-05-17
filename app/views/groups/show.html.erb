@@ -1,0 +1,30 @@
+<h1><%= @group.name %></h1>
+<p><%= @group.description %></p>
+
+<h2>Members in this Group</h2>
+
+<%= link_to 'Add Member to Group', add_member_group_path(@group), class: 'btn btn-primary' if @group.members.present? %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @group.members.each do |member| %>
+      <tr>
+        <td><%= member.name %></td>
+        <td><%= member.email %></td>
+        <td>
+          <%= link_to 'Remove', remove_member_group_path(@group, member_id: member.id), method: :delete, data: { confirm: 'Are you sure?' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to 'Back to Groups', groups_path %> |
+<%= link_to 'Edit Group', edit_group_path(@group) %>

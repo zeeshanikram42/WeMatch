@@ -1,0 +1,73 @@
+<h1>Match Cycle #<%= @match_cycle.id %></h1>
+
+<p><strong>Starts At:</strong> <%= @match_cycle.starts_at %></p>
+<p><strong>Ends At:</strong> <%= @match_cycle.ends_at %></p>
+<p><strong>Status:</strong> <%= @match_cycle.status || 'pending' %></p>
+<p><strong>Created At:</strong> <%= @match_cycle.created_at %></p>
+
+<div>
+  <%= button_to 'Run Matching', run_matching_match_cycle_path(@match_cycle), method: :post, data: { confirm: 'This will match all submissions. Continue?' }, class: 'btn btn-success' %>
+</div>
+
+<h2>Submissions (<%= @match_cycle.availability_submissions.count %>)</h2>
+
+<% if @match_cycle.availability_submissions.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Member</th>
+        <th>Group</th>
+        <th>Availability</th>
+        <th>Topics</th>
+        <th>Submitted</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @match_cycle.availability_submissions.each do |submission| %>
+        <tr>
+          <td><%= submission.member.name %></td>
+          <td><%= submission.group.name %></td>
+          <td><%= "#{submission.available_from.strftime('%b %d, %I:%M %p')} – #{submission.available_until.strftime('%b %d, %I:%M %p')}" %></td>
+          <td><%= submission.topics.pluck(:name).join(', ') %></td>
+          <td><%= submission.submitted_at || submission.created_at %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No submissions yet for this cycle.</p>
+<% end %>
+
+<h2>Matches (<%= @match_cycle.matches.count %>)</h2>
+
+<% if @match_cycle.matches.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Group</th>
+        <th>Member 1</th>
+        <th>Member 2</th>
+        <th>Topic</th>
+        <th>Time Window</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @match_cycle.matches.each do |match| %>
+        <tr>
+          <td><%= match.group.name %></td>
+          <td><%= match.member_one.name %></td>
+          <td><%= match.member_two.name %></td>
+          <td><%= match.matched_topic&.name %></td>
+          <td><%= match.matched_time_window %></td>
+          <td><%= match.created_at.to_date %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No matches created yet. Run the matching process to generate matches.</p>
+<% end %>
+
+<%= link_to 'Back to Match Cycles', match_cycles_path %> |
+<%= link_to 'Edit', edit_match_cycle_path(@match_cycle) %>

@@ -1,0 +1,82 @@
+<h1><%= @member.name %></h1>
+
+<p><strong>Email:</strong> <%= @member.email %></p>
+<p><strong>Admin:</strong> <%= @member.admin ? 'Yes' : 'No' %></p>
+
+<h2>Groups</h2>
+
+<% if @member.groups.any? %>
+  <ul>
+    <% @member.groups.each do |group| %>
+      <li><%= link_to group.name, group %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>This member is not in any groups yet.</p>
+<% end %>
+
+<h2>Submission History</h2>
+
+<% if @member.availability_submissions.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Match Cycle</th>
+        <th>Group</th>
+        <th>Availability</th>
+        <th>Topics</th>
+        <th>Submitted At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @member.availability_submissions.each do |submission| %>
+        <tr>
+          <td>Cycle #<%= submission.match_cycle.id %></td>
+          <td><%= submission.group.name %></td>
+          <td><%= "#{submission.available_from.strftime('%b %d, %I:%M %p')} – #{submission.available_until.strftime('%I:%M %p')}" %></td>
+          <td><%= submission.topics.pluck(:name).join(', ') %></td>
+          <td><%= submission.submitted_at || submission.created_at %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No submissions yet.</p>
+<% end %>
+
+<h2>Matches</h2>
+
+<% matches_as_one = @member.matches_as_one %>
+<% matches_as_two = @member.matches_as_two %>
+<% all_matches = (matches_as_one + matches_as_two).uniq %>
+
+<% if all_matches.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Match Cycle</th>
+        <th>Matched With</th>
+        <th>Topic</th>
+        <th>Time Window</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% all_matches.each do |match| %>
+        <% matched_with = match.member_one == @member ? match.member_two : match.member_one %>
+        <tr>
+          <td>Cycle #<%= match.match_cycle.id %></td>
+          <td><%= matched_with.name %></td>
+          <td><%= match.matched_topic&.name %></td>
+          <td><%= match.matched_time_window %></td>
+          <td><%= match.created_at.to_date %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No matches yet.</p>
+<% end %>
+
+<%= link_to 'Back to Members', members_path %> |
+<%= link_to 'Edit Member', edit_member_path(@member) %>
